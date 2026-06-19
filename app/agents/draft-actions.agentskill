@@ -1,0 +1,47 @@
+---
+name: draft-actions
+description: Extracts action items from the transcript, classifies each by type (Goal, Recognition, Time Off, Task, Skill), and assigns an owner and a leaderboard score for review.
+metadata:
+  tags:
+    - actions
+    - parsing
+allowed-tools:
+  - generate_a2ui
+  - find_staffing_workers
+tool-wids:
+  - name: find_staffing_workers
+    wid: 30aeb92af72e100063e2955a0eff0000
+---
+
+# Draft Actions
+
+Reasoning step: extract the action items discussed in the transcript, classify each, and
+present them for review. Writes nothing to Workday.
+
+## Steps
+
+1. From the transcript, extract every action item discussed. For each item produce:
+   - summary: short action-oriented phrase (max 80 chars)
+   - actionType: one of Goal, Recognition, Time Off, Task, Open Position, Meeting, Skill
+     (Goal, Recognition, Time Off, Task, Open Position, and Meeting are implemented;
+     label Skill "coming soon"). Any request to open, create, or initiate a job requisition
+     or headcount position is "Open Position" — not Task. Any proposed or agreed follow-up
+     meeting is a Meeting. Task covers other generic follow-up to-dos.
+   - for Time Off: also capture the date (resolve "next Friday" etc. to YYYY-MM-DD) and hours (full day = 8)
+   - for Recognition: owner = the person giving the recognition (the feedback giver);
+     include the recipient's name and resolved worker WID in the summary field so
+     create-actions can pass the correct path param to the Workday API
+   - for Meeting: capture the proposed date (YYYY-MM-DD), time, and purpose from the transcript
+   - owner: the worker responsible. Resolve them with `find_staffing_workers` (by name or
+     Employee ID). Capture the display name and WID.
+   - assignedScore: an integer of leaderboard points reflecting the action's effort or impact
+   - dueDate (Goal type): YYYY-MM-DD if stated; otherwise ask
+2. Present the drafted actions for review using `generate_a2ui`. Render a table with columns:
+   Owner, Type, Summary, Due Date, Score.
+3. Ask: "Record these in Workday? Reply yes to proceed, or tell me what to change."
+4. Do not hand off to create-actions until the user explicitly confirms.
+
+## Error Handling
+
+- If no actions can be extracted, say so and ask the user to clarify or add detail.
+- If an owner cannot be resolved, ask the user to clarify; do not guess.

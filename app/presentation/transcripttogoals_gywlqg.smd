@@ -1,0 +1,26 @@
+{
+  "id": "transcripttogoals_gywlqg",
+  "languages": [
+    {
+      "code": "en-US",
+      "description": "English"
+    }
+  ],
+  "siteAuth": {
+    "authTypes": [
+      {
+        "scheme": "SSO",
+        "id": "sso"
+      },
+      {
+        "scheme": "ISU",
+        "id": "isuAuth",
+        "username": "MeetingToActionsISU"
+      }
+    ]
+  },
+  "siteId": "transcripttogoals_gywlqg",
+  "cdnEnabled": true,
+  "siteProperties": [ ],
+  "applicationId": "transcripttogoals_gywlqg"
+}

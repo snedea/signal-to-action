@@ -1,0 +1,50 @@
+{
+  "id": "home",
+  "_comment": "Landing page for the transcript-to-goals agent app. Static view page; no data endpoints so it renders without tenant data.",
+  "endPoints": [ ],
+  "presentation": {
+    "pageType": "view",
+    "title": {
+      "type": "title",
+      "id": "title",
+      "label": "Transcript to Goals"
+    },
+    "body": {
+      "type": "section",
+      "id": "bodySection",
+      "horizontal": false,
+      "children": [
+        {
+          "type": "richText",
+          "id": "intro",
+          "enabled": "false",
+          "value": "<h2>Turn a meeting transcript into Workday action items</h2><p>Paste a meeting transcript and this assistant extracts typed action items - goals now, with skills, recognition, and job requisitions coming - assigns an owner and a score to each, then records them in Workday after you confirm.</p>"
+        },
+        {
+          "type": "richText",
+          "id": "howItWorks",
+          "enabled": "false",
+          "value": "<h3>How it works</h3><ol><li><b>Ingest</b> - paste the meeting transcript (or pull it from a source later).</li><li><b>Draft</b> - the assistant extracts action items, classifies each by type, and assigns an owner and score for your review.</li><li><b>Create</b> - after you reply yes, it records the meeting and its actions in Workday.</li></ol>"
+        },
+        {
+          "type": "richText",
+          "id": "launch",
+          "enabled": "false",
+          "value": "<p>Start by opening the <b>Transcript to Actions</b> agent in your Workday assistant and pasting a transcript.</p>"
+        }
+      ]
+    },
+    "footer": {
+      "type": "footer",
+      "id": "footer",
+      "children": [
+        {
+          "type": "richText",
+          "id": "footerText",
+          "enabled": "false",
+          "value": "Powered By Workday Extend"
+        }
+      ]
+    }
+  }
+}

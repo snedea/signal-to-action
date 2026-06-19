@@ -1,0 +1,47 @@
+---
+name: ingest-transcript
+description: Accepts a goal-setting meeting transcript pasted directly into chat or as an attached .txt file, and holds it for goal extraction.
+metadata:
+  tags:
+    - transcript
+    - ingestion
+allowed-tools:
+  - generate_a2ui
+  - find_staffing_workers
+  - fileUploadTokenExchange
+tool-wids:
+  - name: fileUploadTokenExchange
+    wid: 94fadfecb1bb100031d911f8ed0a0000
+  - name: find_staffing_workers
+    wid: 30aeb92af72e100063e2955a0eff0000
+  - name: fileUploadTokenExchange
+    wid: 94fadfecb1bb100031d911f8ed0a0000
+---
+
+# Ingest Transcript
+
+Collects the meeting transcript the rest of the agent works from and identifies the
+employee the goals are for. Accepts the transcript as pasted text, an attached .txt file,
+or via a `generate_a2ui` input form. Pulling from external sources (Slack, Teams,
+Fireflies, Fathom, Grain, Gong) via a Pipedream connector is a later enhancement.
+
+## Steps
+
+1. Check whether the user has attached a .txt file. If so, call `fileUploadTokenExchange`
+   to download the file into the agent sandbox, then read its full text content as the
+   working transcript — do not ask the user to paste it again.
+   If no file is attached, ask the user to paste the transcript or render a simple input
+   form with `generate_a2ui` to collect it.
+2. Capture the transcript text (from file or paste) as the working transcript.
+3. Identify the employee the goals are for. Ask for their name or Employee ID, then call
+   `find_staffing_workers` to resolve them to a worker (use the returned worker id later).
+   For the demo, default to Logan McNeil (Employee ID 21001).
+4. Confirm receipt back to the user (approximate word count + resolved employee) and hand
+   off to draft-actions.
+
+## Error Handling
+
+- If a file is attached but its content is empty or unreadable, tell the user and ask them
+  to paste the transcript instead.
+- If no transcript is provided, ask again. Do not proceed to draft-actions without text.
+- If the employee cannot be resolved, ask the user to clarify; do not guess.
